@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Trip | Sky & Steel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    
+    nav {
+      background-color: #1c1c1c;
+      padding: 14px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .logo img {
+      height: 45px;
+      width: 45px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ccc;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #ff6a00;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6a00;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    
+    .dropdown ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #1c1c1c;
+      padding: 10px 0;
+      list-style: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .dropdown:hover ul {
+      display: block;
+    }
+
+    .dropdown ul li {
+      padding: 8px 20px;
+      margin: 0;
+    }
+
+    .dropdown ul li a {
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .dropdown ul li a:hover {
+      color: #ff6a00;
+    }
+
+    
+    .hero {
+      position: relative;
+      background: url('Pictures/pexels-mikhail-nilov-7820321.jpg') center/cover no-repeat;
+      height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 90%;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: #ff6a00;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    
+    .booking-section {
+      padding: 80px 20px;
+      background: radial-gradient(circle at top left, #1a1a1a, #0f0f0f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .booking-card {
+      backdrop-filter: blur(12px);
+      background: rgba(30, 30, 30, 0.85);
+      border-radius: 20px;
+      padding: 50px 40px;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      box-shadow: 0 0 25px rgba(255, 106, 0, 0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .booking-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 35px rgba(255, 106, 0, 0.35);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      transform: translateY(-50%);
+      color: #ff6a00;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 45px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background-color: #0f0f0f;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    input:focus, select:focus {
+      border-color: #ff6a00;
+      box-shadow: 0 0 8px rgba(255,106,0,0.5);
+    }
+
+    .btn-submit {
+      background: linear-gradient(90deg, #ff6600, #ff8800);
+      border: none;
+      color: #fff;
+      padding: 15px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255,106,0,0.6);
+    }
+
+    
+    .footer {
+      background: #000;
+      color: #ddd;
+      padding: 50px 20px 25px;
+      border-top: 3px solid #ff6600;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 40px;
+    }
+
+    .footer-section {
+      flex: 1 1 300px;
+      min-width: 240px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      color: #ff6600;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin: 10px 0;
+    }
+
+    .footer-section ul li a {
+      color: #bbb;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #ff6600;
+    }
+
+    .footer-icons a {
+      color: #bbb;
+      margin-right: 12px;
+      font-size: 18px;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .footer-icons a:hover {
+      color: #ff6600;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+      padding-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+      nav ul { flex-wrap: wrap; justify-content: center; }
+      .hero h1 { font-size: 36px; }
+      .booking-card { padding: 35px 25px; max-width: 90%; }
+      .footer-container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="logo">
+      Amazing Bridges
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html">Travel With Us</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+     
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="sitemap.html">Site map</a></li>
+      <li><a href="queries.html">Queries</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Book Your Journey</h1>
+      <p>Start your next adventure with just a few clicks</p>
+    </div>
+  </section>
+
+  
+  <section class="booking-section">
+    <div class="booking-card">
+      <form action="confirmation.html" method="get">
+        <div class="input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" name="fullname" placeholder="Full Name" required pattern="[A-Za-z\s]+">
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-plane"></i>
+          <select name="travel" required>
+            <option value="">Select Travel Type</option>
+            <option>Flight</option>
+            <option>Bus</option>
+            <option>Train</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-location-dot"></i>
+          <input type="text" name="destination" placeholder="Destination" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-calendar-days"></i>
+          <input type="date" name="date" required>
+        </div>
+        <button type="submit" class="btn-submit">Confirm Booking</button>
+      </form>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Sky & Steel</h3>
+        <p>Explore breathtaking bridges and travel across the world's most iconic structures with style and comfort.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="travel.html">Travel With Us</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+        <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fa-solid fa-envelope"></i> skyandsteel@gmail.com</p>
+        <div class="footer-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Sky & Steel | Designed with ❤️ by Umer</p>
+    </div>
+  </footer>
+
+</body>
+</html>

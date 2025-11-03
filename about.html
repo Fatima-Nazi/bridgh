@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Amazing Bridges</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    
+    nav {
+      background-color: #1c1c1c;
+      padding: 6px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 20px;
+      font-style: oblique;
+    }
+
+    .logo img {
+      height: 55px;
+      width: 55px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li { position: relative; margin-left: 18px; }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #aaa;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover { color: #ff6a00; }
+
+    nav ul li ul {
+      position: absolute;
+      background-color: #1f1f1f;
+      top: 35px;
+      left: 0;
+      min-width: 180px;
+      display: none;
+      flex-direction: column;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    nav ul li:hover ul {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav ul li ul li { margin: 0; padding: 10px 15px; }
+    nav ul li ul li a { color: #ccc; font-size: 14px; font-weight: 500; }
+    nav ul li ul li a:hover { color: #ff6a00; }
+
+   
+    .hero {
+      background: url("Pictures/about-hero.jpg.png") center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 50px;
+      color: #ff6a00;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #ddd;
+      margin-top: 10px;
+    }
+
+    
+    .about-container {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+
+    .about-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 80px;
+      gap: 40px;
+    }
+
+    .about-text {
+      flex: 1 1 480px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .about-text h2 {
+      font-size: 32px;
+      color: #ff6a00;
+      margin-bottom: 15px;
+      border-left: 4px solid #ff6a00;
+      padding-left: 10px;
+    }
+
+    .about-text p {
+      color: #ccc;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .about-image {
+      flex: 1 1 480px;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255,106,0,0.3);
+      transition: transform 0.4s ease;
+    }
+
+    .about-image img:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    
+    .team-section {
+      text-align: center;
+      margin: 80px 0;
+      padding: 0 20px;
+    }
+
+    .team-section h2 {
+      font-size: 36px;
+      color: #ff6a00;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .team-section p {
+      color: #ccc;
+      margin-bottom: 50px;
+      font-size: 16px;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .team-card {
+      background-color: #1c1c1c;
+      border-radius: 14px;
+      width: 260px;
+      text-align: center;
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 20px rgba(255,106,0,0.3);
+    }
+
+    .team-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .team-card h3 {
+      color: #ff6a00;
+      margin: 10px 0 5px;
+    }
+
+    .team-card p {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    
+    footer {
+      background-color: #000;
+      color: #ddd;
+      padding: 60px 20px 20px;
+      border-top: 3px solid #ff6600;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-container div { flex: 1 1 250px; }
+
+    footer h3, footer h4 { color: #ff6600; margin-bottom: 15px; }
+    footer p { font-size: 14px; line-height: 1.7; color: #bbb; }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin: 8px 0; }
+    footer ul li a { color: #bbb; text-decoration: none; transition: color 0.3s; }
+    footer ul li a:hover { color: #ff6600; }
+    .footer-social .social-icons { display: flex; justify-content: center; gap: 15px; }
+    .footer-social a { color: #bbb; font-size: 18px; transition: color 0.3s; }
+    .footer-social a:hover { color: #ff6600; }
+    .footer-bottom { text-align: center; margin-top: 40px; font-size: 13px; color: #999; border-top: 1px solid #222; padding-top: 15px; }
+
+    @media (max-width: 768px) {
+      .about-row { flex-direction: column; text-align: center; }
+      .team-grid { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="Logo">
+      Amazing Bridges
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html">Travel With Us</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="sitemap.html">Site map</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>About Us</h1>
+      <p>Discover the story, passion, and creativity behind Amazing Bridges.</p>
+    </div>
+  </section>
+
+ 
+  <div class="about-container">
+    <div class="about-row">
+      <div class="about-text">
+        <h2>Our Mission</h2>
+        <p>Our central, driving mission is to wholeheartedly celebrate the art and engineering of bridges across the entire globe, embracing their dual role as structural necessities and human achievements. We are dedicated to showcasing every type of span—from the globally recognized, iconic landmarks that define city skylines to the most captivating, often-overlooked hidden gems nestled in remote landscapes.</p>
+      </div>
+      <div class="about-image">
+        <img src="Pictures/Gemini_Generated_Image_o2wacho2wacho2wa.png" alt="Bridge Mission">
+      </div>
+    </div>
+
+    <div class="about-row">
+      <div class="about-image">
+        <img src="Pictures/Gemini_Generated_Image_1v6djo1v6djo1v6d.png" alt="Bridge History">
+      </div>
+      <div class="about-text">
+        <h2>Our Story</h2>
+        <p>Founded by a passionate collective of engineering enthusiasts and architecture aficionados, Amazing Bridges began its journey not as a commercial venture, but as a sincere passion project. This initial shared love for the intricate beauty and structural genius of global spans quickly outgrew its humble beginnings, organically evolving into a powerful, global platform dedicated to the world's finest crossings.</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <section class="team-section">
+    <h2>Meet Our Team</h2>
+    <p>The creative minds bringing bridges to life — through passion, design, and exploration.</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="Pictures/about.jpg" alt="John Doe">
+        <h3>John Doe</h3>
+        <p>Founder & Engineer</p>
+      </div>
+
+      <div class="team-card">
+        <img src="Pictures/aboutus.jpg" alt="Jane Smith">
+        <h3>Jane Smith</h3>
+        <p>Creative Director</p>
+      </div>
+
+      <div class="team-card">
+        <img src="Pictures/pexels-kyleloftusstudios-18015188.jpg" alt="Ali Khan">
+        <h3>Ali Khan</h3>
+        <p>Travel Photographer</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Amazing Bridges</h3>
+        <p>Discover the world's most breathtaking bridges — where engineering meets art and innovation touches the sky.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="queries.html">Queries</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Amazing Bridges. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+

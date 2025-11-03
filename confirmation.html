@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed | Sky & Steel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    
+    nav {
+      background-color: #1c1c1c;
+      padding: 12px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .logo img {
+      height: 45px;
+      width: 45px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      position: relative;
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #aaa;
+      font-weight: 600;
+      font-size: 14px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background-color: #ff6a00;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6a00;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li ul {
+      position: absolute;
+      background-color: #1f1f1f;
+      top: 35px;
+      left: 0;
+      min-width: 180px;
+      display: none;
+      flex-direction: column;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    nav ul li:hover ul {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav ul li ul li {
+      margin: 0;
+      padding: 10px 15px;
+    }
+
+    nav ul li ul li a {
+      color: #ccc;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav ul li ul li a:hover {
+      color: #ff6a00;
+    }
+
+   
+    .confirmation-section {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(145deg, #111 0%, #1e1e1e 100%);
+    }
+
+    .confirmation-card {
+      background-color: #1a1a1a;
+      border-radius: 20px;
+      padding: 50px 40px;
+      box-shadow: 0 0 25px rgba(255, 106, 0, 0.3);
+      max-width: 600px;
+      animation: popIn 0.6s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .confirmation-card i {
+      font-size: 70px;
+      color: #00c851;
+      margin-bottom: 20px;
+    }
+
+    .confirmation-card h1 {
+      color: #ff6a00;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .confirmation-card p {
+      color: #ccc;
+      font-size: 16px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: transparent;
+      border: 2px solid #ff6a00;
+      color: #ff6a00;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #ff6a00;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .confirmation-card { padding: 35px 25px; }
+      .confirmation-card h1 { font-size: 28px; }
+      .confirmation-card i { font-size: 55px; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="logo">
+     Amazing Bridges
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html">Travel With Us</a></li>
+      <li><a href="booking.html" style="color:#ff6a00;">Book Now</a></li>
+      <li><a href="feedback.html">Feedback</a><li>
+        <li><a href="queries.html">Queries</a></li>
+      <li><a href="sitemap.html">Site map</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="confirmation-section">
+    <div class="confirmation-card">
+      <i class="fa-solid fa-circle-check"></i>
+      <h1>Your Ticket is Confirmed!</h1>
+      <p>Thank you for booking with <strong>Sky & Steel</strong>.<br>
+      You will receive an email confirmation shortly with all your travel details.</p>
+      <a href="index.html" class="back-btn">Return to Home</a>
+    </div>
+  </section>
+
+</body>
+</html>

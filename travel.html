@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel With Us | Amazing Bridges</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    
+    nav {
+      background-color: #1c1c1c;
+      padding: 12px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .logo img {
+      height: 45px;
+      width: 45px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      position: relative;
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #aaa;
+      font-weight: 600;
+      font-size: 14px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background-color: #ff6a00;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6a00;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li ul {
+      position: absolute;
+      background-color: #1f1f1f;
+      top: 35px;
+      left: 0;
+      min-width: 180px;
+      display: none;
+      flex-direction: column;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    nav ul li:hover ul {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav ul li ul li {
+      margin: 0;
+      padding: 10px 15px;
+    }
+
+    nav ul li ul li a {
+      color: #ccc;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav ul li ul li a:hover {
+      color: #ff6a00;
+    }
+
+    
+    .travel-hero {
+      background: url('Pictures/pexels-mikhail-nilov-6942676.jpg') center/cover no-repeat;
+      height: 65vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .travel-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .travel-hero h1 {
+      font-size: 55px;
+      color: #ff6a00;
+      position: relative;
+      z-index: 1;
+    }
+
+    .travel-hero p {
+      position: relative;
+      z-index: 1;
+      color: #f0f0f0;
+      font-size: 20px;
+      margin-top: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    
+    .travel-section {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .travel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 60px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .travel-card {
+      width: 95%;
+      max-width: 950px;
+      height: 420px;
+      background-color: #1a1a1a;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      box-shadow: 0 0 20px rgba(255, 106, 0, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .travel-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(255, 106, 0, 0.4);
+    }
+
+    .card-img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-content {
+      width: 50%;
+      padding: 40px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-content h2 {
+      color: #ff6a00;
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .card-content p {
+      color: #ddd;
+      line-height: 1.6;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .book-btn {
+      background-color: transparent;
+      border: 2px solid #ff6a00;
+      color: #ff6a00;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: start;
+    }
+
+    .book-btn:hover {
+      background-color: #ff6a00;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    
+    .footer {
+      background: #000;
+      color: #ddd;
+      padding: 50px 20px 25px;
+      border-top: 3px solid #ff6600;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 40px;
+    }
+
+    .footer-section {
+      flex: 1 1 300px;
+      min-width: 240px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 { color: #ff6600; font-weight: 600; margin-bottom: 15px; }
+
+    .footer-section ul { list-style: none; padding: 0; }
+    .footer-section ul li { margin: 10px 0; }
+    .footer-section ul li a { color: #bbb; text-decoration: none; transition: 0.3s ease; }
+    .footer-section ul li a:hover { color: #ff6600; }
+
+    .footer-icons a { color: #bbb; margin-right: 12px; font-size: 18px; transition: color 0.3s, transform 0.3s; }
+    .footer-icons a:hover { color: #ff6600; transform: translateY(-3px); }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+      padding-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    @media (max-width: 900px) {
+      .travel-card {
+        flex-direction: column;
+        height: auto;
+      }
+      .card-img, .card-content { width: 100%; }
+      .card-content { padding: 25px; text-align: center; }
+      .book-btn { align-self: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="">
+      Amazing Bridges
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html" style="color:#ff6a00;">Travel With Us</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="sitemap.html">Site map</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="travel-hero">
+    <h1>Travel With Us</h1>
+    <p>Discover the world’s most stunning destinations — your journey starts here.</p>
+  </section>
+
+  
+  <section class="travel-section">
+    <div class="travel-container">
+
+      
+      <div class="travel-card">
+        <img src="Pictures/pexels-wanderer-731217.jpg" alt="Flights" class="card-img">
+        <div class="card-content">
+          <h2>Book Your Flight</h2>
+          <p>Fly with comfort and style! We offer flight booking services for all major destinations worldwide at affordable prices and great timing flexibility.</p>
+        <a href="booking.html"><button class="book-btn" >Book Now</button></a>
+        </div>
+      </div>
+
+      
+      <div class="travel-card">
+        <img src="Pictures/pexels-wender-junior-souza-vieira-9757411-6122260.jpg" alt="Bus Travel" class="card-img">
+        <div class="card-content">
+          <h2>Book Your Bus Trip</h2>
+          <p>Explore scenic routes and comfortable bus journeys with top-rated operators. Whether it’s a short trip or a long ride — we’ve got you covered.</p>
+          <a href="booking.html"><button class="book-btn" >Book Now</button></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section about">
+        <h3>Amazing Bridges</h3>
+        <p>Discover the world's most breathtaking bridges — where engineering meets art.</p>
+      </div>
+
+      <div class="footer-section links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="queries.html">Queries</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul> 
+      </div>
+
+      <div class="footer-section contact">
+        <h4>Contact Info</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+        <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fa-solid fa-envelope"></i> amazingbridges@gmail.com</p>
+        <div class="footer-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Amazing Bridges | All Rights Reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>

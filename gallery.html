@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Amazing Bridges</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    
+    nav {
+      background-color: #1c1c1c;
+      padding: 12px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .logo img { height: 45px; width: 45px; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li { position: relative; margin-left: 20px; }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #aaa;
+      font-weight: 600;
+      font-size: 14px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background-color: #ff6a00;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover { color: #ff6a00; }
+    nav ul li a:hover::after { width: 100%; }
+
+    nav ul li ul {
+      position: absolute;
+      background-color: #1f1f1f;
+      top: 35px;
+      left: 0;
+      min-width: 180px;
+      display: none;
+      flex-direction: column;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    nav ul li:hover ul {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav ul li ul li { margin: 0; padding: 10px 15px; }
+    nav ul li ul li a { color: #ccc; font-size: 14px; font-weight: 500; }
+    nav ul li ul li a:hover { color: #ff6a00; }
+
+    
+    .hero {
+      background: url('Pictures/pexels-cafer-sevi-nc-2150308909-33661449.jpg') no-repeat center center/cover;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
+
+    .hero h1, .hero p { position: relative; z-index: 1; }
+    .hero h1 { font-size: 42px; color: #ff6a00; max-width: 700px; margin-bottom: 15px; }
+    .hero p { font-size: 18px; color: #ddd; max-width: 700px; line-height: 1.6; }
+
+    
+    .gallery-section { padding: 70px 50px; text-align: center; }
+    .gallery-section h2 { color: #ff6a00; font-size: 30px; margin-bottom: 40px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+
+    .gallery-item {
+      background-color: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: 260px;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 15px rgba(255,106,0,0.3);
+    }
+
+    .gallery-item img { width: 100%; height: 180px; object-fit: cover; }
+    .gallery-item p { margin: 10px 0 15px; font-size: 14px; color: #ccc; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .gallery-section { padding: 50px 25px; }
+    }
+
+    
+    .footer {
+      background: #000;
+      color: #ddd;
+      padding: 50px 20px 25px;
+      border-top: 3px solid #ff6600;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 40px;
+    }
+
+    .footer-section {
+      flex: 1 1 300px;
+      min-width: 240px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 { color: #ff6600; font-weight: 600; margin-bottom: 15px; }
+
+    .footer-section ul { list-style: none; padding: 0; }
+    .footer-section ul li { margin: 10px 0; }
+    .footer-section ul li a { color: #bbb; text-decoration: none; transition: 0.3s ease; }
+    .footer-section ul li a:hover { color: #ff6600; }
+
+    .footer-icons a { color: #bbb; margin-right: 12px; font-size: 18px; transition: color 0.3s, transform 0.3s; }
+    .footer-icons a:hover { color: #ff6600; transform: translateY(-3px); }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+      padding-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="">
+      Amazing Bridges
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html">Travel With Us</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="sitemap.html">Site map</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <h1>Bridge Gallery</h1>
+  </section>
+
+  
+  <section class="gallery-section">
+    <h2>Explore Stunning Bridge Photography</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="Pictures/Golden Gate Bridge.png" alt="Golden Gate Bridge">
+        <p>Golden Gate Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/tower bridge.png" alt="Tower Bridge">
+        <p>Tower Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Gemini_Generated_Image_y9rqz3y9rqz3y9rq.png" alt="Brooklyn Bridge">
+        <p>Brooklyn Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Sydney Harbour Bridge.png" alt="Sydney Harbour Bridge">
+        <p>Sydney Harbour Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Rialto Bridge.png" alt="Rialto Bridge">
+        <p>Rialto Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Gemini_Generated_Image_z4pfg9z4pfg9z4pf.png" alt="Charles Bridge">
+        <p>Charles Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Ponte Vecchio.png" alt="Ponte Vecchio">
+        <p>Ponte Vecchio</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Millau Viaduct.png" alt="Millau Viaduct">
+        <p>Millau Viaduct</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Zavikon Bridge.png" alt="Zavikon Bridge">
+        <p>Zavikon Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/Ring of Kerry Mini Bridge.png" alt="Ring of Kerry Mini Bridge">
+        <p>Ring of Kerry Mini Bridge</p>
+      </div>
+      <div class="gallery-item">
+        <img src="Pictures/NEXT.png" alt="Bang Na Expressway">
+        <p>Bang Na Expressway</p>
+      </div>
+      <div class="gallery-item">
+        <img src="c:\Users\Muhammad Umer\Downloads\Gemini_Generated_Image_lnk01xlnk01xlnk0.png" alt="Weinan Weihe Grand Bridge">
+        <p>Weinan Weihe Grand Bridge</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section about">
+        <h3>Amazing Bridges</h3>
+        <p>Discover the world's most breathtaking bridges — where engineering meets art.</p>
+      </div>
+      <div class="footer-section links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="longestbridges.html">longest bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="queries.html">Queries</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact">
+        <h4>Contact Info</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+        <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fa-solid fa-envelope"></i> amazingbridges@gmail.com</p>
+        <div class="footer-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Amazing Bridges | All Rights Reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>

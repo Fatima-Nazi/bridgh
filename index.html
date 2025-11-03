@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazing Bridges</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+    }
+
+    
+    nav {
+      background-color: #1c1c1c;
+      padding: 12px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .logo img {
+      height: 45px;
+      width: 45px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      position: relative;
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #aaa;
+      font-weight: 600;
+      font-size: 14px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background-color: #ff6a00;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6a00;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    
+    nav ul li ul {
+      position: absolute;
+      background-color: #1f1f1f;
+      top: 35px;
+      left: 0;
+      min-width: 180px;
+      display: none;
+      flex-direction: column;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    nav ul li:hover ul {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav ul li ul li {
+      margin: 0;
+      padding: 10px 15px;
+    }
+
+    nav ul li ul li a {
+      color: #ccc;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav ul li ul li a:hover {
+      color: #ff6a00;
+    }
+
+  
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(60%);
+      z-index: -1;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .hero-content p {
+      color: #ccc;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-content button {
+      background-color: transparent;
+      border: 2px solid #ff6a00;
+      color: #ff6a00;
+      padding: 12px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s ease;
+      font-weight: 600;
+    }
+
+    .hero-content button:hover {
+      background-color: #ff6a00;
+      color: white;
+    }
+    
+  
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 70px 20px;
+    }
+
+    .card {
+      background-color: #1c1c1c;
+      width: 320px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(255, 165, 0, 0.15);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(255, 165, 0, 0.25);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      color: #ff6a00;
+      margin: 10px 0;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .card-content button {
+      background-color: transparent;
+      border: 1.8px solid #ff6a00;
+      color: #ff6a00;
+      padding: 8px 20px;
+      border-radius: 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .card-content button:hover {
+      background-color: #ff6a00;
+      color: #fff;
+    }
+
+  
+    .footer {
+      background: #000;
+      color: #ddd;
+      padding: 50px 20px 25px;
+      border-top: 3px solid #ff6600;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 40px;
+    }
+
+    .footer-section {
+      flex: 1 1 300px;
+      min-width: 240px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      color: #ff6600;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin: 10px 0;
+    }
+
+    .footer-section ul li a {
+      color: #bbb;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #ff6600;
+    }
+
+    .footer-icons a {
+      color: #bbb;
+      margin-right: 12px;
+      font-size: 18px;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .footer-icons a:hover {
+      color: #ff6600;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+      padding-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      color: #ff6a00;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 240px;
+        background: #111;
+        flex-direction: column;
+        align-items: start;
+        padding: 80px 20px;
+        transition: right 0.3s ease;
+      }
+
+      nav ul.show {
+        right: 0;
+      }
+
+      nav ul li {
+        margin: 20px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-content h1 {
+        font-size: 28px;
+      }
+      .hero-content p {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="">
+      Amazing Bridges
+      
+    </div>
+    <i class="fa-solid fa-bars menu-toggle"></i>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html">Travel With Us</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="sitemap.html">Site map</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <video autoplay loop muted>
+      <source src="Pictures/2254222-hd_1920_1080_24fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+      <h1>Explore the World's Most Amazing Bridges</h1>
+      <p>Discover the marvels of architecture and engineering that connect the world.</p>
+      <a href="gallery.html"><button>Discover More</button></a>
+    </div>
+  </section>
+
+  <section class="cards-container">
+    <div class="card">
+      <img src="Pictures/ChatGPT Image Oct 8, 2025, 01_14_20 PM.png" alt="Longest Bridge">
+      <div class="card-content">
+        <h3>Longest Bridges</h3>
+        <p>Marvels of engineering that stretch across miles of land and sea.</p>
+        <a href="longestbridges.html"><button>Explore More</button></a>
+      </div>                       
+    </div>
+
+    <div class="card">
+      <img src="Pictures/shortest.png" alt="Shortest Bridge">
+      <div class="card-content">
+        <h3>Shortest Bridges</h3>
+        <p>Compact structures with big impact — beauty in small spans.</p>
+        <a href="shortestbridges.html"><button>Explore More</button></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="Pictures/Gemini_Generated_Image_wtjeofwtjeofwtje.png" alt="Famous Bridge">
+      <div class="card-content">
+        <h3>Famous Bridges</h3>
+        <p>Iconic landmarks that define cities and inspire millions.</p>
+        <a href="famousbridges.html"><button>Explore More</button></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section about">
+        <h3>Amazing Bridges</h3>
+        <p>Discover the world's most breathtaking bridges — where engineering meets art.</p>
+      </div>
+
+      <div class="footer-section links">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="longestbridges.html">longest bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="queries.html">Queries</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section contact">
+        <h4>Contact Info</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+        <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fa-solid fa-envelope"></i> amazingbridges@gmail.com</p>
+        <div class="footer-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Amazing Bridges | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('nav ul');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

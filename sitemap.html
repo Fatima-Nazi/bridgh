@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Map | Sky & Steel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    
+    nav {
+      background-color: #1c1c1c;
+      padding: 14px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .logo img {
+      height: 45px;
+      width: 45px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ccc;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #ff6a00;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff6a00;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    
+    nav ul li.dropdown:hover > .dropdown-menu {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #1c1c1c;
+      min-width: 180px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 200;
+    }
+
+    .dropdown-menu li {
+      margin: 0;
+    }
+
+    .dropdown-menu li a {
+      padding: 10px 20px;
+      display: block;
+      color: #ccc;
+    }
+
+    .dropdown-menu li a:hover {
+      color: #ff6a00;
+      background-color: #2a2a2a;
+    }
+
+    
+    .hero {
+      position: relative;
+      background: url('Pictures/pexels-pixabay-247599.jpg') center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 90%;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      color: #ff6a00;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    
+    .sitemap {
+      padding: 80px 20px;
+      background: radial-gradient(circle at top left, #1a1a1a, #0f0f0f);
+      display: flex;
+      justify-content: center;
+    }
+
+    .sitemap-container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(25, 25, 25, 0.9);
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(255, 106, 0, 0.25);
+      padding: 40px 50px;
+      backdrop-filter: blur(8px);
+    }
+
+    .sitemap h2 {
+      color: #ff6a00;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+      text-transform: uppercase;
+    }
+
+    .sitemap ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .sitemap ul li {
+      background: #1c1c1c;
+      border-left: 4px solid #ff6a00;
+      padding: 18px 20px;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .sitemap ul li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(255, 106, 0, 0.4);
+    }
+
+    .sitemap ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sitemap ul li a i {
+      color: #ff6a00;
+    }
+
+    
+    .footer {
+      background: #000;
+      color: #ddd;
+      padding: 50px 20px 25px;
+      border-top: 3px solid #ff6600;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 40px;
+    }
+
+    .footer-section {
+      flex: 1 1 300px;
+      min-width: 240px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      color: #ff6600;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin: 10px 0;
+    }
+
+    .footer-section ul li a {
+      color: #bbb;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #ff6600;
+    }
+
+    .footer-icons a {
+      color: #bbb;
+      margin-right: 12px;
+      font-size: 18px;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .footer-icons a:hover {
+      color: #ff6600;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+      padding-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .footer-container { flex-direction: column; text-align: center; }
+      nav ul { flex-direction: column; gap: 10px; }
+      nav ul li.dropdown .dropdown-menu { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="logo">
+      Amazing Bridges
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html">Travel With Us</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="sitemap.html" style="color:#ff6a00;">Site Map</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Site Map</h1>
+      <p>Find your way through all our pages and features</p>
+    </div>
+  </section>
+
+  
+  <section class="sitemap">
+    <div class="sitemap-container">
+      <h2>Explore Sky & Steel</h2>
+      <ul>
+        <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+        <li><a href="gallery.html"><i class="fa-solid fa-image"></i> Gallery</a></li>
+        <li><a href="travel.html"><i class="fa-solid fa-plane-departure"></i> Travel With Us</a></li>
+        <li><a href="booking.html"><i class="fa-solid fa-ticket"></i> Book Your Trip</a></li>
+        <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+        <li><a href="longestbridges.html"><i class="fa-solid fa-user-shield"></i> Longest bridges</a></li>
+        <li><a href="shortestbridges.html"><i class="fa-solid fa-file-contract"></i>Shortest bridge</a></li>
+        <li><a href="famousbridges.html"><i class="fa-solid fa-file-contract"></i>Famous bridges </a></li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Sky & Steel</h3>
+        <p>Explore breathtaking bridges and travel across the world's most iconic structures with style and comfort.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="travel.html">Travel With Us</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sitemap.html">Site Map</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+        <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fa-solid fa-envelope"></i> skyandsteel@gmail.com</p>
+        <div class="footer-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Sky & Steel | Designed with ❤️ by Umer</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queries | Amazing Bridges</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    nav {
+      background-color: #1c1c1c;
+      padding: 6px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ff9900;
+      font-weight: bold;
+      font-size: 20px;
+      font-style: oblique;
+    }
+
+    .logo img {
+      height: 55px;
+      width: 55px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li { position: relative; margin-left: 18px; }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #aaa;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover { color: #ff6a00; }
+    
+    nav ul li ul {
+      position: absolute;
+      background-color: #1f1f1f;
+      top: 35px;
+      left: 0;
+      min-width: 180px;
+      display: none;
+      flex-direction: column;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    nav ul li:hover ul {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav ul li ul li { margin: 0; padding: 10px 15px; }
+    nav ul li ul li a { color: #ccc; font-size: 14px; font-weight: 500; }
+    nav ul li ul li a:hover { color: #ff6a00; }
+
+    
+    .hero {
+      background: url("Pictures/queries-hero.jpg.png") center/cover no-repeat;
+      height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 48px;
+      color: #ff6a00;
+      margin: 0;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #ddd;
+      margin-top: 8px;
+    }
+
+   
+    .qa-section {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .qa-item {
+      background-color: #1c1c1c;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .qa-item input {
+      display: none;
+    }
+
+    .qa-item label {
+      display: block;
+      padding: 15px 20px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      color: #ff6a00;
+    }
+
+    .qa-item label::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free"; 
+      font-weight: 900;
+      position: absolute;
+      right: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .qa-item input:checked + label::after {
+      transform: rotate(180deg);
+    }
+
+    .qa-item .answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      padding: 0 20px;
+      background-color: #0f0f0f;
+    }
+
+    .qa-item input:checked ~ .answer {
+      max-height: 500px;
+      padding: 15px 20px;
+    }
+
+    .answer p {
+      margin: 0;
+      font-size: 16px;
+      color: #ddd;
+      line-height: 1.5;
+    }
+
+    
+    footer {
+      background-color: #000;
+      color: #ddd;
+      padding: 60px 20px 20px;
+      border-top: 3px solid #ff6600;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-container div { flex: 1 1 250px; }
+
+    footer h3, footer h4 { color: #ff6600; margin-bottom: 15px; }
+    footer p { font-size: 14px; line-height: 1.7; color: #bbb; }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin: 8px 0; }
+    footer ul li a { color: #bbb; text-decoration: none; transition: color 0.3s; }
+    footer ul li a:hover { color: #ff6600; }
+    .footer-social .social-icons { display: flex; justify-content: center; gap: 15px; }
+    .footer-social a { color: #bbb; font-size: 18px; transition: color 0.3s; }
+    .footer-social a:hover { color: #ff6600; }
+    .footer-bottom { text-align: center; margin-top: 40px; font-size: 13px; color: #999; border-top: 1px solid #222; padding-top: 15px; }
+
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <div class="logo">
+      <img src="Pictures/Gemini_Generated_Image_acahduacahduacah-removebg-preview.png" alt="Logo">
+      Amazing Bridges
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li class="dropdown">
+        <a href="#">Categories <i class="fa-solid fa-chevron-down"></i></a>
+        <ul>
+          <li><a href="longestbridges.html">Longest Bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest Bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="travel.html">Travel With Us</a></li>
+       <li><a href="feedback.html">Feedback</a></li>
+       <li><a href="queries.html">Queries</a></li>
+      <li><a href="sitemap.html">Site map</a></li>
+       <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Frequently Asked Queries</h1>
+      <p>Find answers to the most common questions about Amazing Bridges.</p>
+    </div>
+  </section>
+
+  
+  <section class="qa-section">
+
+    <div class="qa-item">
+      <input type="checkbox" id="q1">
+      <label for="q1">What is the best time to visit the bridges?</label>
+      <div class="answer">
+        <p>The best time to visit depends on the location, but generally spring and autumn provide the best weather and lighting for photos.</p>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <input type="checkbox" id="q2">
+      <label for="q2">Are the bridges safe for tourists?</label>
+      <div class="answer">
+        <p>Yes, all major bridges featured are maintained and safe for pedestrian and vehicle traffic.</p>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <input type="checkbox" id="q3">
+      <label for="q3">Can we take professional photos?</label>
+      <div class="answer">
+        <p>Yes, most bridges allow photography, but some may require permits for professional shoots.</p>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <input type="checkbox" id="q4">
+      <label for="q4">Is there parking available near the bridges?</label>
+      <div class="answer">
+        <p>Parking availability varies; check local guides for each bridge location.</p>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <input type="checkbox" id="q5">
+      <label for="q5">Do we need tickets to access the bridges?</label>
+      <div class="answer">
+        <p>Most bridges are public and free, but some iconic bridges may have entrance fees or restricted access.</p>
+      </div>
+    </div>
+
+  </section>
+
+  
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Amazing Bridges</h3>
+        <p>Discover the world's most breathtaking bridges — where engineering meets art and innovation touches the sky.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="longestbridges.html">longest bridges</a></li>
+          <li><a href="shortestbridges.html">Shortest bridges</a></li>
+          <li><a href="famousbridges.html">Famous Bridges</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="queries.html">Queries</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div> 
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Amazing Bridges. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
